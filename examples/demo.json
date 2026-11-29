@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "user": "your-name",
+  "theme": "shelf",
+  "uppercase": true,
+  "rounded": false,
+  "style": "html",
+  "asset_dir": "assets",
+  "banner": {
+    "enabled": true,
+    "title": "your-name",
+    "tagline": "small tools · games · experiments"
+  },
+  "intro": "I build small tools and games and publish them here.",
+  "outro": "",
+  "groups": [
+    {
+      "title": "Apps and tools",
+      "badges": [
+        {"id": "pixel-forge", "label": "Pixel Forge", "message": "sprite editor", "url": "https://github.com/your-name/pixel-forge", "icon": "icons/pixel-forge.svg", "enabled": true},
+        {"id": "tiny-notes", "label": "Tiny Notes", "message": "markdown notes", "url": "https://github.com/your-name/tiny-notes", "icon": "icons/tiny-notes.svg", "enabled": true},
+        {"id": "orbit-cli", "label": "orbit", "message": "task runner", "url": "https://github.com/your-name/orbit-cli", "icon": "icons/orbit-cli.svg", "enabled": true},
+        {"id": "weather-bar", "label": "Weather Bar", "message": "menu bar forecast", "url": "https://github.com/your-name/weather-bar", "icon": "monogram", "enabled": true}
+      ]
+    },
+    {
+      "title": "Games",
+      "badges": [
+        {"id": "moss-runner", "label": "Moss Runner", "message": "platformer", "url": "https://github.com/your-name/moss-runner", "icon": "monogram", "enabled": true},
+        {"id": "deep-signal", "label": "Deep Signal", "message": "puzzle game", "url": "https://github.com/your-name/deep-signal", "icon": "monogram", "enabled": true, "theme": "ocean"}
+      ]
+    },
+    {
+      "title": "Archive",
+      "badges": [
+        {"id": "old-dotfiles", "label": "dotfiles", "message": "config", "url": "https://github.com/your-name/dotfiles", "icon": "none", "enabled": false}
+      ]
+    }
+  ]
+}

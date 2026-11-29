@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="badge-shelf-token" content="__BADGE_SHELF_TOKEN__">
+<title>badge-shelf editor</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="icon.svg" alt="" width="28" height="28">
+  <h1>badge-shelf</h1>
+  <span class="meta" id="meta"></span>
+  <span class="spacer"></span>
+  <span class="status" id="status" role="status"></span>
+  <button type="button" id="save" title="Save the config (Ctrl+S)">Save</button>
+  <button type="button" id="zip" title="Download badges, banner and snippet as a zip">Download .zip</button>
+  <button type="button" id="build" class="primary" title="Save and write files to the output folder">Build</button>
+</header>
+
+<main class="layout">
+  <section class="editor" aria-label="Editor">
+    <div class="card settings">
+      <div class="field-row">
+        <label>Theme
+          <span class="theme-pick"><select id="theme"></select><span class="swatch" id="swatch"><i></i><i></i></span></span>
+        </label>
+        <label>Snippet
+          <select id="style"><option value="html">HTML (&lt;p&gt; rows)</option><option value="markdown">Markdown</option></select>
+        </label>
+        <label>Asset folder
+          <input id="asset_dir" type="text" spellcheck="false">
+        </label>
+      </div>
+      <div class="field-row checks">
+        <label class="check"><input id="uppercase" type="checkbox"> Uppercase text</label>
+        <label class="check"><input id="rounded" type="checkbox"> Rounded corners</label>
+        <label class="check"><input id="banner_enabled" type="checkbox"> Banner</label>
+      </div>
+      <div class="field-row" id="banner_fields">
+        <label class="grow">Banner title <input id="banner_title" type="text" maxlength="60"></label>
+        <label class="grow2">Tagline <input id="banner_tagline" type="text" maxlength="120"></label>
+      </div>
+      <details>
+        <summary>Intro and outro text</summary>
+        <label>Intro (Markdown, above the shelf) <textarea id="intro" rows="3"></textarea></label>
+        <label>Outro (Markdown, below the shelf) <textarea id="outro" rows="2"></textarea></label>
+      </details>
+    </div>
+
+    <div class="toolbar">
+      <input id="filter" type="search" placeholder="Filter badges" aria-label="Filter badges">
+      <span class="counter" id="counter"></span>
+      <button type="button" id="add-group">+ Group</button>
+    </div>
+    <div id="groups"></div>
+  </section>
+
+  <section class="preview" aria-label="Preview">
+    <div class="pane dark"><div class="pane-tag">Dark</div><div class="shelf" id="pv-dark"></div></div>
+    <div class="pane light"><div class="pane-tag">Light</div><div class="shelf" id="pv-light"></div></div>
+    <div class="card snippet-card">
+      <div class="snippet-head"><b>README snippet</b><span class="hint">paste into your profile README</span><button type="button" id="copy">Copy</button></div>
+      <textarea id="snippet" readonly spellcheck="false" rows="8"></textarea>
+    </div>
+    <ul class="warnings" id="warnings"></ul>
+  </section>
+</main>
+<div class="toast" id="toast" hidden></div>
+</body>
+</html>

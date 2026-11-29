@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "badge-shelf"
+version = "0.1.0"
+description = "Build a GitHub profile project shelf: one two-part SVG badge per repo, with a local editor."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "blgymtr" }]
+keywords = ["github", "profile", "readme", "badges", "svg", "shields"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Environment :: Console",
+  "Environment :: Web Environment",
+  "Topic :: Software Development :: Documentation",
+]
+dependencies = []
+
+[project.optional-dependencies]
+images = ["pillow>=9"]
+
+[project.urls]
+Homepage = "https://github.com/blgymtr/badge-shelf"
+Issues = "https://github.com/blgymtr/badge-shelf/issues"
+
+[project.scripts]
+badge-shelf = "badge_shelf.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+badge_shelf = ["data/*.json", "web/*"]
